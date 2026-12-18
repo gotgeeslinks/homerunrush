@@ -1454,7 +1454,7 @@ function startUserBat(){
  aim.x=0;aim.y=ZONE.cy;camMode='bat';showZone(true);
  setTip('');updateSB();nextPitchDelay(1.0);
 }
-function nextPitchDelay(d){PA.phase='ready';PA.t=0;PA.wait=d;PA.swing=null;PA.res=null;PA.pitch=null;if(ballMesh)ballMesh.visible=false;}
+function nextPitchDelay(d){PA.phase='ready';PA.t=0;PA.wait=d;PA.swing=null;PA.res=null;PA.pitch=null;PA.evaluated=false;PA.aiSw=false;PA.ai=null;if(ballMesh)ballMesh.visible=false;}
 function aiPitchChoice(r){
  r=r||G.oppR;const c=PA;const tw={FB:5,CB:r>55?2:1,SL:r>60?2:1,CH:r>50?2:1};if(c.strikes===2){tw.CB+=1.5;tw.SL+=1.5;}if(c.balls>=2&&c.strikes<2)tw.FB+=3;
  let tot=0;for(const k in tw)tot+=tw[k];let x=Math.random()*tot,type='FB';for(const k in tw){x-=tw[k];if(x<=0){type=k;break;}}
@@ -1532,7 +1532,7 @@ function nextPitcherPA(){
  updateSB();
 }
 let lastPType='FB';
-function nextUserPitch(){PA.phase='aim';PA.t=0;PA.res=null;PA.pitch=null;ballMesh.visible=false;showPitchSel(true);}
+function nextUserPitch(){PA.evaluated=false;PA.aiSw=false;PA.phase='aim';PA.t=0;PA.res=null;PA.pitch=null;ballMesh.visible=false;showPitchSel(true);}
 function fatigue(){const lim=45+career.attrs.sta*0.9;return clamp((G.pit-lim*0.6)/(lim*0.4),0,1.3);}
 function pitchLimit(){return 45+career.attrs.sta*0.9;}
 function selectPitch(t){if(!PA||PA.mode!=='pitch')return;if(PA.phase!=='aim')return;PA.ptype=t;lastPType=t;showPitchSel(true);}
@@ -1811,7 +1811,7 @@ function updatePA(dt){
   const p=PA.pitch;p.t+=dt;pitchPos(p,p.t,ballMesh.position);
   if(PA.mode==='bat'){
    if(!PA.revealed&&p.t>=PA.revealAt){PA.revealed=true;flash(PITCHES[p.type].n.toUpperCase());}
-   if(p.t>=p.T){if(PA.swing&&!PA.evaluated)evalSwing();else if(!PA.swing&&p.t>=p.T+0.16)takeCall();}
+   if(p.t>=p.T){if(PA.swing&&!PA.evaluated)evalSwing();else if(!PA.swing&&p.t>=p.T+0.16)takeCall();else if(p.t>=p.T+1)pitchResult('whiff');}
   } else {
    if(PA.ai&&PA.ai.swing&&!PA.aiSw&&p.t>=p.T-0.16){PA.aiSw=true;if(batterE)batterE.act={type:'swing',t:0};}
    if(p.t>=p.T){PA.aiSw=false;aiSwingResolve();}
