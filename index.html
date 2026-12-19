@@ -188,6 +188,24 @@ body.touch #batInfo{top:auto;bottom:calc(180px + env(safe-area-inset-bottom))}
 body.touch #ctl{left:8px;top:calc(112px + env(safe-area-inset-top));width:200px;font-size:10px;padding:7px 9px}
 body.touch #ctl kbd{min-width:52px;font-size:9px}
 @media (orientation:landscape){body.touch #ctl{top:calc(60px + env(safe-area-inset-top))}}
+/* ===== per-game theme ===== */
+html,body{background:#0d1b2a;font-family:'Rockwell','Roboto Slab','Courier New',Georgia,serif}
+.screen{background:linear-gradient(180deg,rgba(13,27,42,.86),rgba(13,27,42,.95))}
+.logo{font-style:normal;letter-spacing:2px;background:linear-gradient(180deg,#f4ead5,#f4ead5 50%,#c8102e 51%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(3px 4px 0 #0a1320)}
+.sub{color:#f4ead5;letter-spacing:6px}
+.btn{border-radius:8px;background:#c8102e;color:#f4ead5;border:3px double #f4ead5;box-shadow:0 4px 0 #6b0716;font-family:inherit}
+.btn.green{background:#1f5f3a;border-color:#f4ead5;color:#f4ead5;box-shadow:0 4px 0 #0d2b1a}
+.btn.alt{background:#1b2d45;border:2px solid #f4ead5;box-shadow:0 4px 0 #070e18}
+.card{border-radius:10px;background:rgba(244,234,213,.06);border:2px dashed rgba(200,16,46,.55)}
+h2{font-style:normal;letter-spacing:3px;color:#f4ead5;text-transform:uppercase;border-bottom:3px double #c8102e;padding-bottom:6px}
+h3{color:#e9c46a;opacity:1}
+.ovr{background:#0f3b26;border:3px solid #f4ead5;border-radius:4px;font-family:'Courier New',monospace}
+.ovr b{color:#ffd60a}
+.bar{border-radius:2px;background:rgba(244,234,213,.12)}.bar i{background:linear-gradient(90deg,#c8102e,#f4ead5)}
+.jn{border-radius:50%;border:3px dashed #f4ead5}
+.opt{border-radius:8px}.opt.sel{border-color:#c8102e;background:rgba(200,16,46,.16)}
+.tag{border-radius:3px;border-color:#f4ead5;color:#f4ead5;background:rgba(200,16,46,.3)}
+.big{font-style:normal}
 </style>
 </head>
 <body>
@@ -274,18 +292,30 @@ const HS_TEAMS=[
  {name:'Pinecrest Panthers',short:'Panthers',abbr:'PIN',color:'#065f46',alt:'#a3e635'}
 ];
 const COLLEGES=[
- {name:'Crimson Tech Titans',short:'Titans',abbr:'CTT',color:'#9f1239',alt:'#f5f5f5',tier:5},
- {name:'Lakeshore State Lions',short:'Lions',abbr:'LSU',color:'#1d4ed8',alt:'#f8fafc',tier:5},
- {name:'Pacific Coast Waves',short:'Waves',abbr:'PCW',color:'#0e7490',alt:'#fde047',tier:5},
- {name:'Mountain State Rams',short:'Rams',abbr:'MSR',color:'#14532d',alt:'#facc15',tier:4},
- {name:'Riverside U Hawks',short:'Hawks',abbr:'RUH',color:'#7c2d12',alt:'#fed7aa',tier:4},
- {name:'Delta State Herons',short:'Herons',abbr:'DSH',color:'#4c1d95',alt:'#e9d5ff',tier:4},
- {name:'Prairie A&M Bison',short:'Bison',abbr:'PAM',color:'#78350f',alt:'#fef3c7',tier:3},
- {name:'Northern Pines Wolves',short:'Wolves',abbr:'NPW',color:'#334155',alt:'#cbd5e1',tier:3},
- {name:'Desert Valley Scorpions',short:'Scorpions',abbr:'DVS',color:'#c2410c',alt:'#1c1917',tier:3},
- {name:'Harbor College Mariners',short:'Mariners',abbr:'HCM',color:'#1e40af',alt:'#e2e8f0',tier:2},
- {name:'Copper Ridge Miners',short:'Miners',abbr:'CRM',color:'#9a3412',alt:'#fafaf9',tier:2},
- {name:'Bluegrass Tech Colts',short:'Colts',abbr:'BTC',color:'#2563eb',alt:'#ffffff',tier:2}
+ {name:'Bayou State Gators',short:'Gators',abbr:'BSG',color:'#4c1d95',alt:'#e9d5ff',tier:5,vibe:'Eight national titles, 12,000 fans at every home game'},
+ {name:'Sun Valley University Scorpions',short:'Scorpions',abbr:'SVU',color:'#78350f',alt:'#fef3c7',tier:5,vibe:'Desert powerhouse, the ball flies in the dry air'},
+ {name:'Old Dominion Coast Admirals',short:'Admirals',abbr:'ODC',color:'#334155',alt:'#cbd5e1',tier:5,vibe:'Pro scouts sit behind home plate every single game'},
+ {name:'Ivy Ridge University Ravens',short:'Ravens',abbr:'IRU',color:'#c2410c',alt:'#1c1917',tier:5,vibe:'Elite academics, elite pitching, tiny strike zone jokes'},
+ {name:'Golden Plains State Cowboys',short:'Cowboys',abbr:'GPS',color:'#1e40af',alt:'#e2e8f0',tier:5,vibe:'Huge budget, indoor turf barn, everybody throws 95'},
+ {name:'Coral Bay University Hurricanes',short:'Hurricanes',abbr:'CBU',color:'#9a3412',alt:'#fafaf9',tier:5,vibe:'Palm trees over the outfield wall, spring all year'},
+ {name:'Smoky Hollow State Bears',short:'Bears',abbr:'SHS',color:'#2563eb',alt:'#ffffff',tier:4,vibe:'Mountain town that shuts down for home games'},
+ {name:'Lakefront Tech Navigators',short:'Navigators',abbr:'LTA',color:'#065f46',alt:'#a7f3d0',tier:4,vibe:'Analytics lab with every pitch tracked'},
+ {name:'Twin Rivers University Cardinals',short:'Cardinals',abbr:'TRU',color:'#86198f',alt:'#fae8ff',tier:4,vibe:'Small-ball program: bunts, steals, chaos'},
+ {name:'Mesa Grande State Roadrunners',short:'Roadrunners',abbr:'MGS',color:'#b45309',alt:'#111827',tier:4,vibe:'Home-run park, wind blowing out all spring'},
+ {name:'Fairhaven University Pilgrims',short:'Pilgrims',abbr:'FUP',color:'#0f172a',alt:'#f59e0b',tier:4,vibe:'Old brick stadium built in 1911'},
+ {name:'Magnolia A&M Tigers',short:'Tigers',abbr:'MAT',color:'#be123c',alt:'#fde68a',tier:4,vibe:'Proud HBCU program with a legendary pep band'},
+ {name:'Cypress Creek College Herons',short:'Herons',abbr:'CCC',color:'#047857',alt:'#fefce8',tier:3,vibe:'Swampy humid nights, fast outfielders'},
+ {name:'Granite Peak University Goats',short:'Goats',abbr:'GPU',color:'#6d28d9',alt:'#fde047',tier:3,vibe:'Cold early-season games, tough pitchers'},
+ {name:'Valor Military Academy Cadets',short:'Cadets',abbr:'VMA',color:'#0369a1',alt:'#fef9c3',tier:3,vibe:'Service academy: discipline, defense, 5am runs'},
+ {name:'Prairie Wind State Bison',short:'Bison',abbr:'PWS',color:'#a16207',alt:'#1c1917',tier:3,vibe:'Farm-town crowds bring lawn chairs to every game'},
+ {name:'Saint Lucian College Friars',short:'Friars',abbr:'SLC',color:'#991b1b',alt:'#e5e7eb',tier:3,vibe:'Tiny private school, coach has 900 career wins'},
+ {name:'Pacific Northern Lumberjacks',short:'Lumberjacks',abbr:'PNL',color:'#155e75',alt:'#f0abfc',tier:3,vibe:'Rainouts, wood bats in practice, grit'},
+ {name:'Clover Hill College Rabbits',short:'Rabbits',abbr:'CHC',color:'#3f6212',alt:'#ecfccb',tier:2,vibe:'Small school, you start day one'},
+ {name:'Red Clay Community College Rattlers',short:'Rattlers',abbr:'RCC',color:'#9f1239',alt:'#f5f5f5',tier:2,vibe:'Two-year JUCO: prove it, then transfer or get drafted'},
+ {name:'Tumbleweed Tech Hawks',short:'Hawks',abbr:'TTH',color:'#1d4ed8',alt:'#f8fafc',tier:2,vibe:'Middle-of-nowhere campus, nothing to do but practice'},
+ {name:'Lighthouse Point College Keepers',short:'Keepers',abbr:'LPC',color:'#0e7490',alt:'#fde047',tier:2,vibe:'Ocean breeze kills fly balls, great for pitchers'},
+ {name:'Birchwood University Bucks',short:'Bucks',abbr:'BUB',color:'#14532d',alt:'#facc15',tier:2,vibe:'Rebuilding program with a new stadium'},
+ {name:'Riverboat State Paddlers',short:'Paddlers',abbr:'RSP',color:'#7c2d12',alt:'#fed7aa',tier:2,vibe:'Games right on the riverbank, foul balls in the water'}
 ];
 const TIER_R={5:80,4:74,3:68,2:62};
 const PROS=[
@@ -729,7 +759,7 @@ function startCareer(){
  cr.ok=false;
  newCareer(name,cr.pos,num,cr.hs);setFence('HS',career.team.color);
  showInfo(`<h2>WELCOME TO THE TEAM</h2><div class="card"><div class="pl"><div class="jn" style="background:${career.team.color}">#${num}</div><div><div class="nm">${escH(name)}</div><div class="mt">${POS_INFO[career.pos][0]} · ${career.team.name}</div></div><div class="ovr"><b>${ovr()}</b><span>OVR</span></div></div></div>
- <div class="card" style="font-size:14px;line-height:1.5">You're a 14-year-old freshman with big dreams. Win games, stack stats and earn skill points to train.<br><br>🏫 <b>High School</b> → 4 seasons, get recruited<br>🎓 <b>College</b> → chase the College World Series, then the draft<br>🏟️ <b>Pro</b> → contracts, MVPs, the Rush Series</div>
+ <div class="card" style="font-size:14px;line-height:1.5">You grew up in the back booth of Gus's Diner. Your grandpa Gus played six years in the minor leagues and never got the call. His old glove still hangs over the register.<br><br>🏫 <b>High School</b> → 4 seasons, get recruited<br>🎓 <b>College</b> → chase the College World Series, then the draft<br>🏟️ <b>Pro</b> → contracts, MVPs, the Rush Series</div>
  <button class="btn green" onclick="showHub()">Let's Go</button>`);
 }
 function showHub(){
@@ -793,7 +823,7 @@ function showInfo(html){$('info').innerHTML=html;showScreen('info');}
 function toast(t,ms){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2600);}
 
 /* ================= STORY ================= */
-const RIVAL='Diego Vance';
+const RIVAL='Brock Halvorsen';
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function bump(c,k,n){c.attrs[k]=clamp(c.attrs[k]+n,10,99);}
 function setOvrTo(c,target){const cur=ovr(c);if(cur<=0)return;const f=target/cur;for(const k in c.attrs)c.attrs[k]=clamp(Math.round(c.attrs[k]*f),5,99);let tries=0;while(ovr(c)!==target&&tries++<40){const dir=ovr(c)<target?1:-1;for(const k of POS_ATTRS[c.pos].slice(0,3))c.attrs[k]=clamp(c.attrs[k]+dir,5,99);}}
@@ -811,46 +841,52 @@ function setRival(c){
  placeRival();return c.rival.hs;
 }
 const STORY=[
- {id:'hs1',when:c=>c.stage==='HS'&&c.year===1&&c.week===0,speaker:'Coach Hargrove',title:'Day One',
-  text:c=>`Spring tryouts. The smell of fresh-cut grass and pine tar. Coach Hargrove spits sunflower seeds and looks you up and down. "${escH(c.name)}, right? Freshmen ride the bench in my program. You want innings, you take them from somebody."<br><br>You start on JV, at the end of the dugout. Your mom is in the bleachers anyway, holding a sign with #${c.num} on it.<br><br><b>Make the most of every moment the coach gives you.</b>`,
-  choices:[{label:'Stay late every night',res:c=>isP(c)?'You throw bullpens until the lights shut off.':'You hit off the tee until your hands are raw.',fx:c=>{bumpTop(c,2,1);return '+1 to your top two skills';}},
-           {label:'Learn from the seniors',res:'The seniors teach you how to read a pitcher and a hitter.',fx:c=>{bump(c,isP(c)?'ctl':'eye',2);return isP(c)?'+2 Control':'+2 Plate Vision';}}]},
- {id:'hs1rival',when:c=>c.stage==='HS'&&c.year===1&&c.week===2,speaker:'Marcus, your teammate',title:'The Kid Across Town',
-  text:c=>{const t=setRival(c);return `Marcus slides his phone down the dugout bench. A highlight video, already at 40,000 views.<br><br>"That's <span class="rv">${RIVAL}</span>. Freshman at ${t}. Everybody says he's the best ${isP(c)?'arm':'bat'} in the state. Everybody says you're second."<br><br>You've never even met him. You already can't stand him. <b>You'll face him later this season.</b>`;}},
- {id:'hs2',when:c=>c.stage==='HS'&&c.year===2&&c.week===0,speaker:'Coach Hargrove',title:'Varsity',
-  text:c=>c.role>=2?`Hargrove tapes the new roster to the dugout wall. Your name is on the varsity list.<br><br>He doesn't smile. "Don't make me regret it."<br><br>Somewhere across town, ${RIVAL} is already starting.`:`The varsity roster goes up. Your name isn't on it. Still JV.<br><br>Hargrove catches you staring at it. "Keep stacking good moments. I'm watching."<br><br>Somewhere across town, ${RIVAL} is already on varsity.`},
- {id:'hs3',when:c=>c.stage==='HS'&&c.year===3&&c.week===0,speaker:'Mom',title:'Radar Guns',
-  text:c=>`Your mom spreads envelopes across the kitchen table. Showcase invites, questionnaires, a handwritten note from a college coach.<br><br>"A scout from Crimson Tech is coming to your <b>4th game</b>," she says. "He'll have a radar gun." <br><br>No pressure. There is a lot of pressure. <b>Win that game to impress the scout.</b>`},
- {id:'hs4var',when:c=>c.stage==='HS'&&c.year===4&&c.week===0&&c.seniorBump,speaker:'Coach Hargrove',title:'Senior Rule',
-  text:c=>`Hargrove has one rule he never breaks: every senior suits up for varsity.<br><br>"You're on the varsity roster this year," he says. "Starting is still up to you."<br><br><b>Win his trust in your moments to take the starting job.</b>`},
- {id:'hs4',when:c=>c.stage==='HS'&&c.year===4&&c.week===0,speaker:'Coach Hargrove',title:'Captain',
-  text:c=>`On the first day of senior year, Hargrove hands you the C patch.<br><br>"Four years ago you were a freshman nobody wanted to play. Now it's your team. How are you going to lead it?"`,
-  choices:[{label:'Lead by example',res:'First one at the field, last one to leave. The team follows.',fx:c=>{c.sp+=2;return '+2 skill points';}},
-           {label:'Fire them up',res:'Your dugout speech goes viral in the school group chat.',fx:c=>{c.team.rating+=3;return 'Team rating +3 this season';}}]},
- {id:'col1',when:c=>c.stage==='COL'&&c.year===1&&c.week===0,speaker:'Coach Ramirez',title:'Small Fish, Big Pond',
-  text:c=>`${c.team.name} has 40 guys on the roster and every one of them was the best player in their town. You're buried on the depth chart.<br><br>Coach Ramirez doesn't learn your name for a week. "You're talented. So is everybody here. What are you going to do about it?"`,
-  choices:[{label:'Live in the weight room',res:'You put on 12 pounds of muscle by March.',fx:c=>{bump(c,isP(c)?'vel':'pow',2);bump(c,isP(c)?'sta':'arm',1);return isP(c)?'+2 Velocity, +1 Stamina':'+2 Power, +1 Arm';}},
-           {label:'Live in the film room',res:'Ramirez catches you watching video at midnight. He finally learns your name.',fx:c=>{bump(c,isP(c)?'ctl':'eye',3);return isP(c)?'+3 Control':'+3 Plate Vision';}}]},
- {id:'col1rival',when:c=>c.stage==='COL'&&c.year===1&&c.week===2,speaker:'Group chat',title:'Old Rival, New Stage',
+ {id:'b_hs1',when:c=>c.stage==='HS'&&c.year===1&&c.week===0,speaker:'Grandpa Gus',title:'The Back Booth',
+  text:c=>`Gus slides a plate of pancakes across the counter at 5am. "Tryouts today. Coach Beaumont likes kids who hustle on every ball. Even foul balls."<br><br>Beaumont puts you on JV. Gus just nods. "Six years in the minors, I rode buses with guys who started on JV. Go earn it."<br><br><b>Make every moment count.</b>`,
+  choices:[{label:'5am batting practice with Gus',res:'He throws you buckets of balls in the diner parking lot before opening.',fx:c=>{bumpTop(c,2,1);return '+1 to your top two skills';}},
+           {label:'Work diner shifts for real gear',res:'You wash dishes all month and buy your first real glove.',fx:c=>{bump(c,'fld',2);bump(c,'arm',1);return '+2 Fielding, +1 Arm';}}]},
+ {id:'b_hs1rival',when:c=>c.stage==='HS'&&c.year===1&&c.week===2,speaker:'Grandpa Gus',title:'The Little League Kid',
+  text:c=>{const t=setRival(c);return `Gus points at the local paper. "Isn't that the kid who struck you out to end the Little League title game?"<br><br>It is. <span class="rv">${RIVAL}</span>, now a freshman at ${t}, already throwing 84.<br><br>You still dream about that curveball. <b>${t} is on your schedule this season.</b>`;}},
+ {id:'b_hs2',when:c=>c.stage==='HS'&&c.year===2&&c.week===0,speaker:'Coach Beaumont',title:'Lineup Card',
+  text:c=>c.role>=2?`Beaumont pins the varsity lineup card to the dugout. Your name is written in pen, not pencil.<br><br>Gus frames a copy and hangs it next to his old glove.`:`The varsity lineup card goes up. Your name isn't on it.<br><br>Back at the diner, Gus refills your milkshake. "I got cut twice before I made it. The ones who quit never find out what happens next."`},
+ {id:'b_hs2rain',when:c=>c.stage==='HS'&&c.year===2&&c.week===4,speaker:'Grandpa Gus',title:'Rainout',
+  text:c=>`Three days of rain. No practice. The diner is empty and Gus is bored.<br><br>"I've got two things," he says. "A box of old VHS tapes of my minor league games, or the key to the batting cage at the rec center."`,
+  choices:[{label:'Watch Gus\'s old tapes',res:'Grainy video, but Gus pauses every pitch and explains what everyone was thinking.',fx:c=>{bump(c,isP(c)?'ctl':'eye',3);return isP(c)?'+3 Control':'+3 Plate Vision';}},
+           {label:'Hit the cage',res:'Five hundred swings. Your hands blister, then harden.',fx:c=>{bump(c,isP(c)?'vel':'pow',2);return isP(c)?'+2 Velocity':'+2 Power';}}]},
+ {id:'b_hs3',when:c=>c.stage==='HS'&&c.year===3&&c.week===0,speaker:'Grandpa Gus',title:'Radar Guns',
+  text:c=>`A man in a Bayou State polo eats breakfast at the counter. He leaves a business card under his coffee cup.<br><br>"He's coming to your <b>4th game</b>," Gus says. "With a radar gun. Don't look at it."<br><br>You will definitely look at it. <b>Win that game to impress the scout.</b>`},
+ {id:'b_hs4var',when:c=>c.stage==='HS'&&c.year===4&&c.week===0&&c.seniorBump,speaker:'Coach Beaumont',title:'Senior Rule',
+  text:c=>`Beaumont's one rule: every senior is on the varsity roster.<br><br>"You're on it," he says. "Playing time is still up to you."`},
+ {id:'b_hs4',when:c=>c.stage==='HS'&&c.year===4&&c.week===0,speaker:'Grandpa Gus',title:'The Glove',
+  text:c=>`Gus takes the old glove down from over the register and puts it in your hands.<br><br>"Senior year. This glove never made it to the big leagues. Maybe it's got one more chance." How do you want to spend it?`,
+  choices:[{label:'Lead the team',res:'You run the pregame infield. The younger guys follow your energy.',fx:c=>{c.team.rating+=3;return 'Team rating +3 this season';}},
+           {label:'Put in the work',res:'You and Gus at the field every Sunday, all year.',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
+ {id:'b_col1',when:c=>c.stage==='COL'&&c.year===1&&c.week===0,speaker:'Coach Tran',title:'Wood Bats',
+  text:c=>`Coach Tran hands you a wood bat on day one. "Metal bats lie to you. Wood tells the truth."<br><br>Summer is coming. You can play in a wood-bat league up north where scouts watch every game, or stay on campus and train.`,
+  choices:[{label:'Summer wood-bat league',res:'Every broken bat teaches you something. Scouts start writing your name down.',fx:c=>{bump(c,isP(c)?'brk':'con',2);bump(c,isP(c)?'sta':'eye',1);return isP(c)?'+2 Break, +1 Stamina':'+2 Contact, +1 Plate Vision';}},
+           {label:'Stay and train on campus',res:'Tran sees you in the weight room every day. Trust earned.',fx:c=>{adjTrust(c,8);c.sp+=1;return 'Coach trust +8, +1 skill point';}}]},
+ {id:'b_col1rival',when:c=>c.stage==='COL'&&c.year===1&&c.week===2,speaker:'Diner regulars',title:'Front Page',
   text:c=>{if(!c.rival)setRival(c);if(!c.rival.col){const t=pick(COLLEGES.filter(x=>x.tier===5&&x.name!==c.team.name));c.rival.col=t.name;}placeRival();
-   return `${RIVAL} signed with <b>${c.rival.col}</b>. He's already on the cover of a preseason magazine.<br><br>Somebody tags you under the post: "remember when people compared these two? lol"<br><br>You screenshot it. For motivation. <b>${c.rival.col} is on your schedule.</b>`;}},
- {id:'col2nil',when:c=>c.stage==='COL'&&c.year===2&&c.week===2,speaker:'Local car dealership',title:'The Offer',
-  text:c=>`A car dealership near campus wants you in their TV commercial. $15,000 and a truck to drive for a year.<br><br>Coach Ramirez says it's your call, but filming means skipping a week of extra work.`,
-  choices:[{label:'Take the deal',res:'You wave at the camera in front of 40 pickup trucks. Your mom watches it 30 times.',fx:c=>{c.money+=0.015;return '+$15,000';}},
-           {label:'Stay focused',res:'You spend the week in the cage instead.',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
- {id:'col3',when:c=>c.stage==='COL'&&c.year===3&&c.week===0,speaker:'Mom',title:'Draft Talk',
-  text:c=>`Pro scouts call the house now. Mom writes every name on a notepad by the phone.<br><br>"Whatever happens," she says, "you're finishing that degree." Then she shows you a mock draft. ${RIVAL} is projected in the top 10. You're... not.<br><br>Yet.`},
- {id:'pro1',when:c=>c.stage==='PRO'&&c.year===1&&c.week===0,speaker:'Dante Reeves, 14-year veteran',title:'Rookie',
-  text:c=>`Your locker is next to Dante Reeves, a 14-year veteran with two rings. He watches you tape your bat handle.<br><br>"Rookie. You want to last in this league, or you want to be famous for a year?"`,
-  choices:[{label:'"I want to last."',res:'Reeves nods and shows you his whole routine: sleep, video, recovery.',fx:c=>{bump(c,isP(c)?'ctl':'eye',2);bump(c,isP(c)?'sta':'con',1);return isP(c)?'+2 Control, +1 Stamina':'+2 Plate Vision, +1 Contact';}},
-           {label:'"Why not both?"',res:'He laughs. "We\'ll see, rookie."',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
- {id:'pro1rival',when:c=>c.stage==='PRO'&&c.year===1&&c.week===2,speaker:'Sports radio',title:'Same League',
+   return `The diner regulars are passing around a magazine. ${RIVAL} is on the cover in a <b>${c.rival.col}</b> uniform: "THE NEXT ACE."<br><br>Gus tapes it to the wall upside down. "For motivation," he says. <b>${c.rival.col} is on your schedule.</b>`;}},
+ {id:'b_col2',when:c=>c.stage==='COL'&&c.year===2&&c.week===4,speaker:'Coach Tran',title:'The Slump',
+  text:c=>isP(c)?`Your fastball is down three miles an hour and nobody knows why. Tran wants to rebuild your delivery. Gus says, over the phone, "Don't change a thing. It'll come back."`:`Oh for your last twenty. Tran wants to rebuild your swing. Gus says, over the phone, "Don't change a thing. It'll come back."`,
+  choices:[{label:'Rebuild with Tran',res:'Ugly for two weeks. Then better than ever.',fx:c=>{bumpTop(c,2,2);adjTrust(c,-4);return '+2 to your top two skills, Coach trust -4';}},
+           {label:'Trust Gus',res:'You keep swinging. The hits start falling again.',fx:c=>{bump(c,topSkill(c),1);c.sp+=1;return '+1 to your best skill, +1 skill point';}}]},
+ {id:'b_col3',when:c=>c.stage==='COL'&&c.year===3&&c.week===0,speaker:'Grandpa Gus',title:'For Sale',
+  text:c=>`There's a FOR SALE sign in the diner window. Gus waves it off. "I'm 74. My knees are done."<br><br>Draft bonus money could keep the lights on. Mock drafts have ${RIVAL} in the first round. You're... not. Yet.`},
+ {id:'b_pro1',when:c=>c.stage==='PRO'&&c.year===1&&c.week===0,speaker:'Rusty Calhoun, 41-year-old catcher',title:'The Bus',
+  text:c=>`Eight hours on a team bus. Rusty Calhoun, the oldest player in the league, takes the seat next to you.<br><br>"Your grandpa Gus? I caught him once, in 1989. Nasty sinker." He grins. "Want some advice he never got?"`,
+  choices:[{label:'"Yes, please."',res:'Rusty teaches you how to study a pitcher (or hitter) for a whole series.',fx:c=>{bump(c,isP(c)?'ctl':'eye',2);bump(c,isP(c)?'brk':'con',1);return isP(c)?'+2 Control, +1 Break':'+2 Plate Vision, +1 Contact';}},
+           {label:'Sleep instead',res:'You wake up rested. Rusty laughs at you anyway.',fx:c=>{c.sp+=2;return '+2 skill points';}}]},
+ {id:'b_pro1rival',when:c=>c.stage==='PRO'&&c.year===1&&c.week===2,speaker:'Sports radio',title:'Little League, Big League',
   text:c=>{if(!c.rival)setRival(c);if(!c.rival.pro){const t=pick(PROS.filter(x=>x.name!==c.team.name));c.rival.pro=t.name;}placeRival();
-   return `"...and ${RIVAL} has been everything the ${c.rival.pro} hoped for. But you know who's been quietly good? That rookie, ${escH(c.name)}."<br><br>Quietly good. You turn the radio off. <b>The ${c.rival.pro} are on your schedule.</b>`;}},
- {id:'pro30',when:c=>c.stage==='PRO'&&c.age>=30&&c.week===0,speaker:'Team trainer',title:'Thirty',
-  text:c=>`Your ${isP(c)?'shoulder':'back'} makes a noise getting out of bed now. The team trainer slides a recovery plan across the desk: ice baths, yoga, more sleep, less fun.`,
+   return `"Fun fact: ${RIVAL} of the ${c.rival.pro} once struck out this rookie, ${escH(c.name)}, to end a Little League title game."<br><br>Gus calls the station to say it was a bad call. It wasn't. <b>The ${c.rival.pro} are on your schedule.</b>`;}},
+ {id:'b_pro2',when:c=>c.stage==='PRO'&&c.year===2&&c.week===0,speaker:'Grandpa Gus',title:'Open Again',
+  text:c=>`Your first big paycheck clears. You buy the diner.<br><br>Gus is back behind the counter, complaining about the coffee machine and showing every customer your baseball card. The old glove is back over the register, right next to a jersey with your name on it.`},
+ {id:'b_pro30',when:c=>c.stage==='PRO'&&c.age>=30&&c.week===0,speaker:'Team trainer',title:'Thirty',
+  text:c=>`Your ${isP(c)?'shoulder':'back'} makes a noise getting out of bed now. The trainer slides a recovery plan across the desk. Gus says he played until 33 on pancakes and stubbornness.`,
   choices:[{label:'Commit to recovery',res:'You feel younger than you are.',fx:c=>{c.recovery=true;return 'You age slower from now on';}},
-           {label:'Grind like a rookie',res:'Pain is temporary. Highlights are forever.',fx:c=>{c.sp+=3;return '+3 skill points';}}]}
+           {label:'The Gus method',res:'Pancakes. Stubbornness. Extra reps.',fx:c=>{c.sp+=3;return '+3 skill points';}}]}
 ];
 function adjTrust(c,n){c.trust=clamp((c.trust||0)+n,0,100);}
 const EVENTS=[
@@ -949,9 +985,9 @@ function rollPlay(){const c=career,k=playKey(c);if(!c.pr||c.pr.k!==k){c.pr={k,pl
 function roleShare(c){c=c||career;ensureRole(c);if(isFull(c))return 1;return c.role===roles(c).length-2?0.45:0.3;}
 const PROMO={
  'JV Starter':'Coach: "You\'re in the JV lineup this week. Show me it wasn\'t luck."',
- 'Varsity Bench':'Hargrove: "Pack your stuff. You\'re moving up to varsity."',
- 'Varsity Bullpen':'Hargrove: "Pack your stuff. You\'re pitching for varsity now."',
- 'Varsity Starter':'Hargrove: "Game days, it\'s your job now. Earned, not given."',
+ 'Varsity Bench':'Coach Beaumont: "Pack your stuff. You\'re moving up to varsity."',
+ 'Varsity Bullpen':'Coach Beaumont: "Pack your stuff. You\'re pitching for varsity now."',
+ 'Varsity Starter':'Coach Beaumont: "Game days, it\'s your job now. Earned, not given."',
  'Platoon':'Coach: "You\'ll get more at-bats now. Be ready."',
  'Setup Man':'Coach: "Seventh and eighth innings are yours. Big outs."',
  'Starter':'Coach: "You\'re in the lineup every day. Go keep it."',
@@ -974,7 +1010,7 @@ function finishGame(you,them,S,opp,simmed,note,trustGain,dnp){
  let sp=dnp?1:Math.max(1,Math.round((fp*10+(win?60:15))/90*(simmed?0.5:1)+0.4));
  let extra='';
  if(opp.rival&&win){sp+=2;extra+=`<div class="mt" style="margin-top:6px">🔥 Rivalry win bonus: +2</div>`;}
- if(career.stage==='HS'&&career.year===3&&!career.inPost&&career.week===3){career.scoutBonus=win?3:1;extra+=`<div class="mt" style="margin-top:6px">🔎 The Crimson Tech scout ${win?'left impressed. Your recruiting stock went up!':'took notes, but you needed the win.'}</div>`;}
+ if(career.stage==='HS'&&career.year===3&&!career.inPost&&career.week===3){career.scoutBonus=(career.scoutBonus||0)+(win?3:1);extra+=`<div class="mt" style="margin-top:6px">🔎 The Bayou State scout ${win?'left impressed. Your recruiting stock went up!':'took notes, but you needed the win.'}</div>`;}
  career.sp+=sp;
  ensureRole(career);
  let trustHtml='';
@@ -1090,7 +1126,7 @@ function recapHtml(c,s,fpg){
  const sh=roleShare(c),score=Math.min(1.6,fpg/(PAR[c.pos]*sh))*0.5+wp*0.7+(c.seasonChamp?0.3:0)+(c.role>(c.roleStart??c.role)?0.2:0)-(c.role<(c.roleStart??c.role)?0.2:0);
  const grade=score>=1.3?'A+':score>=1.15?'A':score>=1.0?'B+':score>=0.82?'B':score>=0.7?'C+':score>=0.58?'C':score>=0.46?'D':'F';
  const gc=grade[0]==='A'?'#5cf08a':grade[0]==='B'?'#a3e635':grade[0]==='C'?'#ffd166':'#ff6b6b';
- const coach=c.stage==='HS'?'Coach Hargrove':c.stage==='COL'?'Coach Ramirez':'Manager';
+ const coach=c.stage==='HS'?'Coach Beaumont':c.stage==='COL'?'Coach Tran':'Skipper Calhoun';
  const words=grade[0]==='A'?pick(['"That was a special season. Don\'t get comfortable."','"You carried us this year."']):grade[0]==='B'?pick(['"Good year. I need great next year."','"You took real steps. Keep climbing."']):grade[0]==='C'?pick(['"Some flashes. Not enough of them."','"Average. You are better than average."']):pick(['"That was not good enough. This offseason matters."','"I need to see a different player next year."']);
  const rs=c.roleStart??c.role,moved=c.role>rs?`📈 ${roles(c)[rs]} → <b>${roleName()}</b>`:c.role<rs?`📉 ${roles(c)[rs]} → <b>${roleName()}</b>`:`${roleName()} all season`;
  const b=c.seasonBest;
@@ -1105,7 +1141,7 @@ function progress(){
   let d=st==='HS'?Math.round(rand(2,4)):st==='COL'?Math.round(rand(1,3)):age<27?Math.round(rand(0,2)):age<31?Math.round(rand(-1,1)):Math.round(rand(-3,-1));
   if(age>=31&&(k==='spd'||k==='vel'))d-=1;
   if(c.recovery&&d<0)d=Math.ceil(d/2);
-  const lvl=st==='COL'?82:st==='PRO'&&age<31?85:0;if(lvl&&c.attrs[k]<lvl-10)d+=Math.round(st==='COL'?rand(6,8):rand(4,6));
+  const lvl=st==='COL'?82:st==='PRO'&&age<31?85:0;if(lvl&&c.attrs[k]<lvl-10)d+=Math.round(st==='COL'?rand(2,4):rand(1,3));
   const nv=clamp(c.attrs[k]+d,5,99);ch[k]=nv-c.attrs[k];c.attrs[k]=nv;
  }
  return ch;
@@ -1123,17 +1159,17 @@ function afterSeason(){
 function recruitScore(){const hs=career.careerStats.HS,r=hs.gp?fantasy(hs)/hs.gp/PAR[career.pos]:1;return ovr()+clamp((r-1)*6,-4,6)+career.awards.filter(a=>a.includes('HS ')).length*1.5+(career.scoutBonus||0);}
 function showRecruiting(){
  const sc=recruitScore(),th={5:72,4:64,3:56,2:0};
- const tiers=[5,4,3,2].filter(t=>sc>=th[t]).slice(0,2);
- let offers=[];tiers.forEach(t=>offers.push(...shuffle(COLLEGES.filter(c=>c.tier===t)).slice(0,2)));
- offers=offers.slice(0,4);save();
+ const tiers=[5,4,3,2].filter(t=>sc>=th[t]).slice(0,3);
+ let offers=[];tiers.forEach((t,i)=>offers.push(...shuffle(COLLEGES.filter(c=>c.tier===t)).slice(0,i<2?2:1)));
+ offers=offers.slice(0,5);save();
  showInfo(`<h2>📬 RECRUITING DAY</h2><div class="card" style="text-align:center"><div class="mt">You're a ${sc>=72?'⭐⭐⭐⭐⭐':sc>=64?'⭐⭐⭐⭐':sc>=56?'⭐⭐⭐':'⭐⭐'} recruit. Pick your college!</div></div>
- ${offers.map(o=>`<div class="card"><div class="pl"><div class="jn" style="background:${o.color};color:${o.alt};font-size:15px">${o.abbr}</div><div><div class="nm" style="font-size:18px">${o.name}</div><div class="stars">${stars(o.tier)}</div><div class="mt">Team rating ${TIER_R[o.tier]} · ${o.tier>=5?'Title contender, big draft exposure':o.tier===4?'Strong program':o.tier===3?'Solid program':'Small school, chance to shine'}</div></div></div><button class="btn green small" style="width:100%;margin:10px 0 0" onclick="commitCollege('${o.name.replace(/'/g,"\\'")}')">Commit</button></div>`).join('')}`);
+ ${offers.map(o=>`<div class="card"><div class="pl"><div class="jn" style="background:${o.color};color:${o.alt};font-size:15px">${o.abbr}</div><div><div class="nm" style="font-size:18px">${o.name}</div><div class="stars">${stars(o.tier)}</div>${o.vibe?`<div class="mt" style="font-style:italic;opacity:.9">${o.vibe}</div>`:''}<div class="mt">Team rating ${TIER_R[o.tier]} · ${o.tier>=5?'Title contender, big draft exposure':o.tier===4?'Strong program':o.tier===3?'Solid program':'Small school, chance to shine'}</div></div></div><button class="btn green small" style="width:100%;margin:10px 0 0" onclick="commitCollege('${o.name.replace(/'/g,"\\'")}')">Commit</button></div>`).join('')}`);
 }
 function commitCollege(name){
  const o=COLLEGES.find(c=>c.name===name),c=career;
- const hsOvr=ovr(c);c.stage='COL';c.year=1;c.team=Object.assign({},o,{rating:TIER_R[o.tier]+3});setOvrTo(c,15);newSeason();save();
+ const hsOvr=ovr(c),newOvr=Math.max(10,hsOvr-15);c.stage='COL';c.year=1;c.team=Object.assign({},o,{rating:TIER_R[o.tier]+3});setOvrTo(c,newOvr);newSeason();save();
  setFence('COL',o.color);
- showInfo(`<h2>COMMITTED!</h2><div class="card" style="text-align:center"><div class="big" style="font-size:30px;color:${o.alt}">${o.name}</div><div class="stars" style="margin-top:6px">${stars(o.tier)}</div><div class="mt" style="margin-top:8px">You're headed to college. Play well enough and you could declare for the draft after your junior year.</div></div><div class="card" style="text-align:center"><div class="mt">New level, new reality. Everyone here was a star.</div><div class="big" style="font-size:30px;margin:6px 0"><span style="opacity:.5">${hsOvr}</span> → <span class="loss">15 OVR</span></div><div class="mt">You'll grow fast in the offseasons. Train hard and earn the coach's trust.</div></div><button class="btn green" onclick="showHub()">Continue</button>`);
+ showInfo(`<h2>COMMITTED!</h2><div class="card" style="text-align:center"><div class="big" style="font-size:30px;color:${o.alt}">${o.name}</div><div class="stars" style="margin-top:6px">${stars(o.tier)}</div><div class="mt" style="margin-top:8px">You're headed to college. Play well enough and you could declare for the draft after your junior year.</div></div><div class="card" style="text-align:center"><div class="mt">New level, new reality. Everyone here was a star.</div><div class="big" style="font-size:30px;margin:6px 0"><span style="opacity:.5">${hsOvr}</span> → <span class="loss">${newOvr} OVR</span> <span class="mt">(−15)</span></div><div class="mt">You'll grow fast in the offseasons. Train hard and earn the coach's trust.</div></div><button class="btn green" onclick="showHub()">Continue</button>`);
 }
 function draftScore(){const col=career.careerStats.COL,r=col.gp?fantasy(col)/col.gp/PAR[career.pos]:1;const tb={5:4,4:2,3:0,2:-2}[career.team.tier]||0;return ovr()+tb+clamp((r-1)*5,-3,5)+career.awards.filter(a=>a.includes('College')).length*1.5;}
 function draftRound(ds){return ds>=66?1:ds>=61?2:ds>=57?3:ds>=53?4:ds>=49?5:ds>=45?6:ds>=41?7:0;}
@@ -1149,10 +1185,10 @@ function showDraft(){
  showInfo(`<h2>🎙️ DRAFT DAY</h2><div class="card" style="text-align:center" id="draftBox"><div class="mt">The commissioner steps to the podium...</div></div><div id="draftBtn"></div>`);
  const colOvr=ovr(c);
  const lines=r?[`With pick #${pickNo} in the ${ord(r)} round...`,`the ${team.name} select...`,`${escH(c.name)}, ${POS_INFO[c.pos][0]}, ${c.team.name}!`]:['Round after round goes by...','Your name isn\'t called.',`But the ${team.name} sign you as an undrafted free agent!`];
- let i=0;const step=()=>{const b=$('draftBox');if(!b)return;b.innerHTML+=`<div style="font-size:${i===2?24:17}px;font-weight:900;margin-top:10px;${i===2?'color:#ffd166':''}">${lines[i]}</div>`;i++;if(i<lines.length)setTimeout(step,1300);else{sfx.cheer();$('draftBtn').innerHTML=`<div class="card" style="text-align:center"><div class="mt">Rookie contract</div><div class="big gold" style="font-size:30px">$${sal.toFixed(1)}M / yr</div></div><div class="card" style="text-align:center"><div class="mt">Welcome to the pros. Grown men, every pitch.</div><div class="big" style="font-size:30px;margin:6px 0"><span style="opacity:.5">${colOvr}</span> → <span class="loss">30 OVR</span></div><div class="mt">Climb back up, one moment at a time.</div></div><button class="btn green" onclick="showHub()">Start Pro Career</button>`;}};
+ let i=0;const step=()=>{const b=$('draftBox');if(!b)return;b.innerHTML+=`<div style="font-size:${i===2?24:17}px;font-weight:900;margin-top:10px;${i===2?'color:#ffd166':''}">${lines[i]}</div>`;i++;if(i<lines.length)setTimeout(step,1300);else{sfx.cheer();$('draftBtn').innerHTML=`<div class="card" style="text-align:center"><div class="mt">Rookie contract</div><div class="big gold" style="font-size:30px">$${sal.toFixed(1)}M / yr</div></div><div class="card" style="text-align:center"><div class="mt">Welcome to the pros. Grown men, every pitch.</div><div class="big" style="font-size:30px;margin:6px 0"><span style="opacity:.5">${colOvr}</span> → <span class="loss">${Math.max(10,colOvr-15)} OVR</span> <span class="mt">(−15)</span></div><div class="mt">Climb back up, one moment at a time.</div></div><button class="btn green" onclick="showHub()">Start Pro Career</button>`;}};
  setTimeout(step,900);
  c.draft=r?`${ord(r)} round, pick #${pickNo} by the ${team.name}`:`Undrafted, signed by the ${team.name}`;
- c.stage='PRO';c.year=1;c.team=Object.assign({},team,{rating:team.rating+4});c.salary=sal;c.contractYears=4;setOvrTo(c,30);newSeason();save();
+ c.stage='PRO';c.year=1;c.team=Object.assign({},team,{rating:team.rating+4});c.salary=sal;c.contractYears=4;setOvrTo(c,Math.max(10,colOvr-15));newSeason();save();
  setFence('PRO',team.color);
 }
 function confirmRetire(){askConfirm('Retire from baseball? This ends your career.','Retire',retire);}
